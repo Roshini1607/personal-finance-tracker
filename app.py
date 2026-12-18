@@ -1,95 +1,96 @@
-print('='*50)
-print('Personal & Income Details')
-print('='*50)
-print('\n')
-a = input("Enter your Full Name: ")
-b = float(input("Enter your Montly Salary:"))
-c = float(input("Enter your Annual Bonus:"))
-d = float(input('Enter your Monthly Side Income:'))
-print ('\n')
+print("=" * 50)
+print("    PERSONAL FINANCE CALCULATOR")
+print("=" * 50)
 
-print('Monthly Expenses Details')             
-e  = eval(input('Enter your Monthly Rent:'))
-f = eval(input('Enter your Food Budget:'))
-g = eval(input("Enter your Transport Cost:"))
-h = eval(input("Enter your Monthly Utilities:"))
-i = eval(input("Enter your Monthly Entertainment Budget:"))
-print('\n')
+print("\nIncome Details")
+name = input("Enter your full name: ")
+salary = float(input("Monthly Salary ($): "))
+bonus = float(input("Annual Bonus ($): "))
+side_income = float(input("Monthly Side Income ($): "))
 
-print('Savings Goal Details')
-j = eval(input('Enter your current Savings:'))
-k = eval(input('Enter your Target Savings:'))
-l = eval(input('Number of Months to reach your Goal:'))
-print('\n')
+print("\nExpense Details")
+rent = float(input("Monthly Rent ($): "))
+food = float(input("Monthly Food Budget ($): "))
+transport = float(input("Monthly Transport Cost ($): "))
+utilities = float(input("Monthly Utilities ($): "))
+entertainment = float(input("Monthly Entertainment Budget ($): "))
 
-print('Processing........')
-print('\n')
+print("\nSavings Goal")
+current_savings = float(input("Current Savings ($): "))
+target_savings = float(input("Target Savings ($): "))
+goal_months = float(input("In how many months do you want to reach your goal? "))
 
-print('Monthly Bonus:',c/12)
-print('Total Monthly Income:',b+d+c/12)
-m = b+d+c/12
-print('Total Monthly Expenceses:',e+f+g+h+i)
-n = e+f+g+h+i
-print('Total Monthly Savings:',m-n)
-print('Annual Income:',m*12)
-print('Annual Expenses:',n*12)
-print('Annual Savings:',(m-n)*12)
-print('Rent Percentage:',(e/m)*100)
-print('Food Percentage:',(f/m)*100)
-print('Savings Percentage:',((m-n)/m)*100)
-print('Expense Ratio:',n/m)
-print('Saving Ratio:',k-j)
-print('Required Monthly Saving:',(k-j)/l)
-print('Estimated Months to reach your Goal:',(k-j)/(m-n))
-print('Weekly Income:',m/4)
-print('Weekly Expenses:',n/4)
-print("Daily Income:",m/30)
-print("Daily Expenses:",n/30)
-print('\n')
+print("\nCalculating...")
 
-print('Output')
-print('\n')
+monthly_bonus = bonus / 12
+monthly_income = salary + side_income + monthly_bonus
+monthly_expenses = rent + food + transport + utilities + entertainment
+monthly_savings = monthly_income - monthly_expenses
 
-print('Income Breakdown')
-print('Salary:',b)
-print('Monthly Bonus:',c/12)
-print('Side Income:',d)
-print('Total Income:',m)
-print('\n')
+annual_income = monthly_income * 12
+annual_expenses = monthly_expenses * 12
+annual_savings = annual_income - annual_expenses
 
-print('Expense Breakdown')
-print('Rent:',e)
-print('Food:',f)
-print('Transport:',g)
-print('Utilities',h)
-print('Entertainment:',i)
-print('Total Expenses:',n)
-print('\n')
+rent_pct = (rent / monthly_income) * 100
+food_pct = (food / monthly_income) * 100
+savings_pct = (monthly_savings / monthly_income) * 100
+expense_ratio = monthly_expenses / monthly_income
 
-print('Savings & Analysis')
-print('Monthly Savings:',m-n)
-print('Saving Rate:',((m-n)/m)*100)
-print('Expense Rate:',(n/m)*100)
-print('Annual Savings Potential:',(m-n)*12)
-print('\n')
+savings_gap = target_savings - current_savings
+estimated_months = savings_gap / monthly_savings
+required_monthly = savings_gap / goal_months
 
-print('Savings Goal Analysis')
-print('Current Savings:',j)
-print('Target Savings:',k)
-print('Savings Gap:',k-j)
-print('Desired Time:',(k-j)/(m-n))
-print('Needed Monthly Savings:',(k-j)/l)
-print('Estimated Time To Reach Goal:',(k-j)/(m-n))
-print('\n')
+status_list = ["Already Reached", f"{estimated_months:.1f} months"]
+status = status_list[savings_gap > 0]
 
-print('Weekly & Daily View')
-print('Weekly Income:',m/4)
-print('Weekly Expences:',n/4)
-print('Daily Income:',m/30)
-print('Daily Expenses:',n/30)
-print('\n')
+weekly_income = monthly_income / 4
+weekly_expenses = monthly_expenses / 4
+daily_income = monthly_income / 30
+daily_expenses = monthly_expenses / 30
 
-print('Annual Overview')
-print('Annual Income:',m*12)
-print('Annual Expenses:',n*12)
-print('Estimated Annual Saving:',((k-j)/(m-n))*12)
+print("\n" + "=" * 60)
+print(f"{name}'s Financial Summary")
+print("=" * 60)
+
+print("\nIncome Breakdown:")
+print(f"  Salary:         ${salary:.2f}")
+print(f"  Monthly Bonus:  ${monthly_bonus:.2f}")
+print(f"  Side Income:    ${side_income:.2f}")
+print(f"  Total Income:   ${monthly_income:.2f}")
+
+print("\nExpenses:")
+print(f"  Rent:           ${rent:.2f} ({rent_pct:.1f}%)")
+print(f"  Food:           ${food:.2f} ({food_pct:.1f}%)")
+print(f"  Transport:      ${transport:.2f}")
+print(f"  Utilities:      ${utilities:.2f}")
+print(f"  Entertainment:  ${entertainment:.2f}")
+print(f"  Total Expenses: ${monthly_expenses:.2f}")
+
+print("\nSavings & Analysis:")
+print(f"  Monthly Savings:         ${monthly_savings:.2f}")
+print(f"  Savings Rate:            {savings_pct:.1f}%")
+print(f"  Expense Ratio:           {expense_ratio:.2f}")
+print(f"  Annual Savings Potential: ${annual_savings:.2f}")
+
+print("\nSavings Goal Planning:")
+print(f"  Current Savings:         ${current_savings:.2f}")
+print(f"  Target Savings:          ${target_savings:.2f}")
+print(f"  Savings Gap:             ${savings_gap:.2f}")
+print(f"  Desired Time:            {goal_months:.0f} months")
+print(f"  Needed Monthly Saving:   ${required_monthly:.2f}")
+print(f"  You Can Reach in:        {status}")
+
+print("\nWeekly & Daily View:")
+print(f"  Weekly Income:           ${weekly_income:.2f}")
+print(f"  Weekly Expenses:         ${weekly_expenses:.2f}")
+print(f"  Daily Income:            ${daily_income:.2f}")
+print(f"  Daily Expenses:          ${daily_expenses:.2f}")
+
+print("\nAnnual Overview:")
+print(f"  Annual Income:           ${annual_income:.2f}")
+print(f"  Annual Expenses:         ${annual_expenses:.2f}")
+print(f"  Estimated Annual Savings: ${annual_savings:.2f}")
+
+print("\n" + "=" * 60)
+print("Thanks for using the calculator!")
+print("=" * 60)
